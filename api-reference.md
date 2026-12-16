@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<ActivatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ActivatePipelineAsResult(new ActivatePipelineRequest
+{
+    XAmzTarget = XAmzTarget.DataPipelineActivatePipeline,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<ActivatePipelineError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[ActivatePipelineError](src/AmazonDataPipeline/Errors/ActivatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ActivatePipelineError&gt;&gt; ActivatePipelineAsResult(ActivatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DeactivatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeactivatePipelineAsResult(new DeactivatePipelineRequest
+{
+    XAmzTarget = XAmzTargetDeactivatePipeline.DataPipelineDeactivatePipeline,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DeactivatePipelineError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[DeactivatePipelineError](src/AmazonDataPipeline/Errors/DeactivatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeactivatePipelineError&gt;&gt; DeactivatePipelineAsResult(DeactivatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<EvaluateExpressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EvaluateExpressionAsResult(new EvaluateExpressionRequest
+{
+    XAmzTarget = XAmzTargetEvaluateExpression.DataPipelineEvaluateExpression,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<EvaluateExpressionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[EvaluateExpressionError](src/AmazonDataPipeline/Errors/EvaluateExpressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EvaluateExpressionError&gt;&gt; EvaluateExpressionAsResult(EvaluateExpressionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +330,29 @@ catch (ApiException<PollForTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PollForTaskAsResult(new PollForTaskRequest
+{
+    XAmzTarget = XAmzTargetPollForTask.DataPipelinePollForTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +371,8 @@ catch (ApiException<PollForTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[PollForTaskError](src/AmazonDataPipeline/Errors/PollForTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PollForTaskError&gt;&gt; PollForTaskAsResult(PollForTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -323,6 +423,29 @@ catch (ApiException<QueryObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.QueryObjectsAsResult(new QueryObjectsRequest
+{
+    XAmzTarget = XAmzTargetQueryObjects.DataPipelineQueryObjects,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -341,6 +464,8 @@ catch (ApiException<QueryObjectsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[QueryObjectsError](src/AmazonDataPipeline/Errors/QueryObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, QueryObjectsError&gt;&gt; QueryObjectsAsResult(QueryObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -391,6 +516,29 @@ catch (ApiException<ReportTaskProgressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ReportTaskProgressAsResult(new ReportTaskProgressRequest
+{
+    XAmzTarget = XAmzTargetReportTaskProgress.DataPipelineReportTaskProgress,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -409,6 +557,8 @@ catch (ApiException<ReportTaskProgressError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[ReportTaskProgressError](src/AmazonDataPipeline/Errors/ReportTaskProgressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ReportTaskProgressError&gt;&gt; ReportTaskProgressAsResult(ReportTaskProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -459,6 +609,29 @@ catch (ApiException<ReportTaskRunnerHeartbeatError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ReportTaskRunnerHeartbeatAsResult(new ReportTaskRunnerHeartbeatRequest
+{
+    XAmzTarget = XAmzTargetReportTaskRunnerHeartbeat.DataPipelineReportTaskRunnerHeartbeat,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -477,6 +650,8 @@ catch (ApiException<ReportTaskRunnerHeartbeatError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[ReportTaskRunnerHeartbeatError](src/AmazonDataPipeline/Errors/ReportTaskRunnerHeartbeatError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ReportTaskRunnerHeartbeatError&gt;&gt; ReportTaskRunnerHeartbeatAsResult(ReportTaskRunnerHeartbeatRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -524,6 +699,29 @@ catch (ApiException<SetStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetStatusAsResult(new SetStatusRequest
+{
+    XAmzTarget = XAmzTargetSetStatus.DataPipelineSetStatus,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -542,6 +740,8 @@ catch (ApiException<SetStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[SetStatusError](src/AmazonDataPipeline/Errors/SetStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetStatusError&gt;&gt; SetStatusAsResult(SetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -592,6 +792,29 @@ catch (ApiException<SetTaskStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SetTaskStatusAsResult(new SetTaskStatusRequest
+{
+    XAmzTarget = XAmzTargetSetTaskStatus.DataPipelineSetTaskStatus,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -610,6 +833,8 @@ catch (ApiException<SetTaskStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[SetTaskStatusError](src/AmazonDataPipeline/Errors/SetTaskStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetTaskStatusError&gt;&gt; SetTaskStatusAsResult(SetTaskStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -664,6 +889,29 @@ catch (ApiException<GetPipelineDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineObjects.GetPipelineDefinitionAsResult(new GetPipelineDefinitionRequest
+{
+    XAmzTarget = XAmzTargetAwsDataPipelinePipelineObjectsApi.DataPipelineGetPipelineDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -682,6 +930,8 @@ catch (ApiException<GetPipelineDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[GetPipelineDefinitionError](src/AmazonDataPipeline/Errors/GetPipelineDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPipelineDefinitionError&gt;&gt; GetPipelineDefinitionAsResult(GetPipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -732,6 +982,29 @@ catch (ApiException<PutPipelineDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineObjects.PutPipelineDefinitionAsResult(new PutPipelineDefinitionRequest
+{
+    XAmzTarget = XAmzTargetPutPipelineDefinition.DataPipelinePutPipelineDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -750,6 +1023,8 @@ catch (ApiException<PutPipelineDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[PutPipelineDefinitionError](src/AmazonDataPipeline/Errors/PutPipelineDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutPipelineDefinitionError&gt;&gt; PutPipelineDefinitionAsResult(PutPipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -800,6 +1075,29 @@ catch (ApiException<ValidatePipelineDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineObjects.ValidatePipelineDefinitionAsResult(new ValidatePipelineDefinitionRequest
+{
+    XAmzTarget = XAmzTargetValidatePipelineDefinition.DataPipelineValidatePipelineDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -818,6 +1116,8 @@ catch (ApiException<ValidatePipelineDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[ValidatePipelineDefinitionError](src/AmazonDataPipeline/Errors/ValidatePipelineDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ValidatePipelineDefinitionError&gt;&gt; ValidatePipelineDefinitionAsResult(ValidatePipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -872,6 +1172,29 @@ catch (ApiException<ActivatePipeline2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineRuns.ActivatePipeline2AsResult(new ActivatePipeline2Request
+{
+    XAmzTarget = XAmzTarget.DataPipelineActivatePipeline,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -890,6 +1213,8 @@ catch (ApiException<ActivatePipeline2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[ActivatePipeline2Error](src/AmazonDataPipeline/Errors/ActivatePipeline2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ActivatePipeline2Error&gt;&gt; ActivatePipeline2AsResult(ActivatePipeline2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -940,6 +1265,29 @@ catch (ApiException<DeactivatePipeline2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineRuns.DeactivatePipeline2AsResult(new DeactivatePipeline2Request
+{
+    XAmzTarget = XAmzTargetDeactivatePipeline.DataPipelineDeactivatePipeline,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -958,6 +1306,8 @@ catch (ApiException<DeactivatePipeline2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[DeactivatePipeline2Error](src/AmazonDataPipeline/Errors/DeactivatePipeline2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeactivatePipeline2Error&gt;&gt; DeactivatePipeline2AsResult(DeactivatePipeline2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1008,6 +1358,29 @@ catch (ApiException<DescribeObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineRuns.DescribeObjectsAsResult(new DescribeObjectsRequest
+{
+    XAmzTarget = XAmzTargetDescribeObjects.DataPipelineDescribeObjects,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1026,6 +1399,8 @@ catch (ApiException<DescribeObjectsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[DescribeObjectsError](src/AmazonDataPipeline/Errors/DescribeObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeObjectsError&gt;&gt; DescribeObjectsAsResult(DescribeObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1076,6 +1451,29 @@ catch (ApiException<QueryObjects2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PipelineRuns.QueryObjects2AsResult(new QueryObjects2Request
+{
+    XAmzTarget = XAmzTargetQueryObjects.DataPipelineQueryObjects,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1094,6 +1492,8 @@ catch (ApiException<QueryObjects2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[QueryObjects2Error](src/AmazonDataPipeline/Errors/QueryObjects2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, QueryObjects2Error&gt;&gt; QueryObjects2AsResult(QueryObjects2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1148,6 +1548,29 @@ catch (ApiException<CreatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.CreatePipelineAsResult(new CreatePipelineRequest
+{
+    XAmzTarget = XAmzTargetAwsDataPipelinePipelinesApi.DataPipelineCreatePipeline,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1166,6 +1589,8 @@ catch (ApiException<CreatePipelineError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[CreatePipelineError](src/AmazonDataPipeline/Errors/CreatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePipelineError&gt;&gt; CreatePipelineAsResult(CreatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1216,6 +1641,29 @@ catch (ApiException<DeletePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.DeletePipelineAsResult(new DeletePipelineRequest
+{
+    XAmzTarget = XAmzTargetDeletePipeline.DataPipelineDeletePipeline,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1234,6 +1682,8 @@ catch (ApiException<DeletePipelineError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[DeletePipelineError](src/AmazonDataPipeline/Errors/DeletePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePipelineError&gt;&gt; DeletePipelineAsResult(DeletePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1284,6 +1734,29 @@ catch (ApiException<DescribePipelinesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.DescribePipelinesAsResult(new DescribePipelinesRequest
+{
+    XAmzTarget = XAmzTargetDescribePipelines.DataPipelineDescribePipelines,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1302,6 +1775,8 @@ catch (ApiException<DescribePipelinesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[DescribePipelinesError](src/AmazonDataPipeline/Errors/DescribePipelinesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribePipelinesError&gt;&gt; DescribePipelinesAsResult(DescribePipelinesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1352,6 +1827,29 @@ catch (ApiException<ListPipelinesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.ListPipelinesAsResult(new ListPipelinesRequest
+{
+    XAmzTarget = XAmzTargetListPipelines.DataPipelineListPipelines,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1370,6 +1868,8 @@ catch (ApiException<ListPipelinesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[ListPipelinesError](src/AmazonDataPipeline/Errors/ListPipelinesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPipelinesError&gt;&gt; ListPipelinesAsResult(ListPipelinesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1421,6 +1921,29 @@ catch (ApiException<AddTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.AddTagsAsResult(new AddTagsRequest
+{
+    XAmzTarget = XAmzTargetAwsDataPipelineTagsApi.DataPipelineAddTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1439,6 +1962,8 @@ catch (ApiException<AddTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[AddTagsError](src/AmazonDataPipeline/Errors/AddTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsError&gt;&gt; AddTagsAsResult(AddTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1486,6 +2011,29 @@ catch (ApiException<RemoveTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.RemoveTagsAsResult(new RemoveTagsRequest
+{
+    XAmzTarget = XAmzTargetRemoveTags.DataPipelineRemoveTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1504,6 +2052,8 @@ catch (ApiException<RemoveTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDataPipeline/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsError](src/AmazonDataPipeline/Errors/RemoveTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsError&gt;&gt; RemoveTagsAsResult(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

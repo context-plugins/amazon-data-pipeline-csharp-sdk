@@ -12,6 +12,7 @@ Accessor: `client.PipelineObjects` · Source: `src/AmazonDataPipeline/Api/Pipeli
 - **Signature**: `GetPipelineDefinition(GetPipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPipelineDefinitionError>> GetPipelineDefinitionAsResult(GetPipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPipelineDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.PipelineObjects` · Source: `src/AmazonDataPipeline/Api/Pipeli
 - **Signature**: `PutPipelineDefinition(PutPipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutPipelineDefinitionError>> PutPipelineDefinitionAsResult(PutPipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutPipelineDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.PipelineObjects` · Source: `src/AmazonDataPipeline/Api/Pipeli
 - **Signature**: `ValidatePipelineDefinition(ValidatePipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ValidatePipelineDefinitionError>> ValidatePipelineDefinitionAsResult(ValidatePipelineDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ValidatePipelineDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
